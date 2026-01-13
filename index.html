@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerShell Essential Commands 2026 - Training Roadmap</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #06374b6e 0%, #5260aa 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e6f729f 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .alert-box {
+            background: #0e7db1;
+            color: white;
+            padding: 20px;
+            margin: 30px;
+            border-radius: 10px;
+            border-left: 30px solid #0b4591;
+        }
+        
+        .alert-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+        
+        .roadmap {
+            padding: 40px;
+        }
+        
+        .progress-tracker {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #e9ecef;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #65b8bb 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        
+        .command-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .command-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            border-color: #667eea;
+        }
+        
+        .command-card.completed {
+            background: #d3f9d8;
+            border-color: #51cf66;
+        }
+        
+        .command-number {
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .command-card.completed .command-number {
+            background: #51cf66;
+        }
+        
+        .command-title {
+            margin-left: 60px;
+            margin-bottom: 15px;
+        }
+        
+        .command-title h3 {
+            color: #1e3c72;
+            font-size: 1.5em;
+            margin-bottom: 5px;
+        }
+        
+        .command-syntax {
+            background: #212529;
+            color: #51cf66;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            font-size: 1.1em;
+        }
+        
+        .command-description {
+            color: #495057;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+        
+        .use-case {
+            background: #fff3bf;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #fab005;
+        }
+        
+        .use-case strong {
+            color: #e67700;
+        }
+        
+        .checkbox {
+            position: absolute;
+            right: 25px;
+            top: 25px;
+            width: 30px;
+            height: 30px;
+            border: 3px solid #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .command-card.completed .checkbox {
+            background: #51cf66;
+            border-color: #51cf66;
+        }
+        
+        .checkbox::after {
+            content: '✓';
+            color: white;
+            font-size: 20px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+        }
+        
+        .command-card.completed .checkbox::after {
+            opacity: 1;
+        }
+        
+        .flow-diagram {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .flow-step {
+            display: inline-block;
+            background: white;
+            padding: 20px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            position: relative;
+        }
+        
+        .flow-arrow {
+            display: inline-block;
+            margin: 0 10px;
+            font-size: 2em;
+            color: #667eea;
+        }
+        
+        .category-section {
+            margin: 40px 0;
+        }
+        
+        .category-title {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            font-size: 1.3em;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .command-card {
+                padding: 20px;
+            }
+            
+            .flow-step {
+                display: block;
+                margin: 15px 0;
+            }
+            
+            .flow-arrow {
+                display: block;
+                transform: rotate(90deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 PowerShell Essential Commands 2026</h1>
+            <p>10 Must-Know Commands for Every IT Professional</p>
+        </div>
+        
+        <div class="alert-box">
+            <h3>⚠️ CRITICAL SECURITY WARNING</h3>
+            <p><strong>NEVER run these dangerous commands:</strong></p>
+            <p style="margin-top: 10px; font-size: 1.1em;"><code>IEX (Invoke-Expression)</code> with <code>IRM (Invoke-RestMethod)</code> and a URL</p>
+            <p style="margin-top: 10px;">This combination downloads and executes files instantly - it's how malware spreads, especially on TikTok through fake PowerShell tutorials. Only run PowerShell commands when you understand and trust the source!</p>
+        </div>
+        
+        <div class="roadmap">
+            <div class="progress-tracker">
+                <h2>Your Learning Progress</h2>
+                <p id="progress-text">0 of 10 commands mastered</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+            </div>
+            
+            <div class="flow-diagram">
+                <h2 style="margin-bottom: 20px;">PowerShell Workflow Process</h2>
+                <div class="flow-step">📋 Identify Issue</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">💻 Choose Command</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">⚡ Execute</div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">✅ Verify Result</div>
+            </div>
+            
+            <div class="category-section">
+                <div class="category-title">🔧 Service Management Commands</div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">1</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-Service</h3>
+                    </div>
+                    <div class="command-syntax">Get-Service</div>
+                    <div class="command-description">
+                        Displays every Windows service running on the machine. Loads in approximately 2 seconds, much faster than waiting for services.msc to open.
+                    </div>
+                    <div class="use-case">
+                        <strong>Time Saver:</strong> Instantly view all services without GUI delays. Perfect for quick service status checks.
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">2</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Restart-Service</h3>
+                    </div>
+                    <div class="command-syntax">Restart-Service -Name [ServiceName]</div>
+                    <div class="command-description">
+                        Restarts hung or problematic services without requiring a system reboot. Essential for quick service recovery.
+                    </div>
+                    <div class="use-case">
+                        <strong>Example:</strong> <code>Restart-Service -Name spooler</code> - Fixes print spooler issues in 3 seconds!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-section">
+                <div class="category-title">⚙️ Process Management Commands</div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">3</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-Process</h3>
+                    </div>
+                    <div class="command-syntax">Get-Process</div>
+                    <div class="command-description">
+                        Shows every running process with detailed memory and CPU usage information. Provides more detail than Task Manager and allows data export for documentation.
+                    </div>
+                    <div class="use-case">
+                        <strong>Documentation Ready:</strong> Export process data for reports and analysis. Built-in documentation capability!
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">4</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Stop-Process</h3>
+                    </div>
+                    <div class="command-syntax">Stop-Process -Name [ProcessName] -Force</div>
+                    <div class="command-description">
+                        Terminates frozen or unresponsive processes. The -Force parameter immediately kills the process without asking for permission.
+                    </div>
+                    <div class="use-case">
+                        <strong>Power User Tip:</strong> Use -Force to instantly kill stubborn processes that won't close normally.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-section">
+                <div class="category-title">📊 System Information & Monitoring</div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">5</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-EventLog</h3>
+                    </div>
+                    <div class="command-syntax">Get-EventLog -LogName System -Newest 50</div>
+                    <div class="command-description">
+                        Pulls the last 50 system events instantly. Invaluable for troubleshooting user-reported failures and system issues.
+                    </div>
+                    <div class="use-case">
+                        <strong>Troubleshooting Hero:</strong> Quickly identify system errors and warnings when users report problems.
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">6</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-LocalUser</h3>
+                    </div>
+                    <div class="command-syntax">Get-LocalUser</div>
+                    <div class="command-description">
+                        Displays every local user account on the system. Much faster than navigating through Control Panel for security audits or home lab configurations.
+                    </div>
+                    <div class="use-case">
+                        <strong>Security Audit:</strong> Perfect for quick user account reviews and lab setup verification.
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">8</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-ComputerInfo</h3>
+                    </div>
+                    <div class="command-syntax">Get-ComputerInfo</div>
+                    <div class="command-description">
+                        Dumps complete system information including OS version, hardware specifications, and domain status. One command reveals everything you need to know about a system.
+                    </div>
+                    <div class="use-case">
+                        <strong>Complete Overview:</strong> Get all system details in a single command - perfect for documentation and inventory.
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">10</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Get-NetIPAddress</h3>
+                    </div>
+                    <div class="command-syntax">Get-NetIPAddress</div>
+                    <div class="command-description">
+                        Shows IP configurations with the ability to filter by interface and export data to CSV. Far more versatile than traditional ipconfig command.
+                    </div>
+                    <div class="use-case">
+                        <strong>Network Admin:</strong> Filter by interface, export to CSV for documentation - way more powerful than ipconfig!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="category-section">
+                <div class="category-title">🔐 Security & Remote Management</div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">7</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Set-ExecutionPolicy</h3>
+                    </div>
+                    <div class="command-syntax">Set-ExecutionPolicy RemoteSigned</div>
+                    <div class="command-description">
+                        Allows you to run your own scripts while blocking random downloads. Critical security setting that enables legitimate scripting while maintaining protection.
+                    </div>
+                    <div class="use-case">
+                        <strong>Security Balance:</strong> Run trusted scripts safely while blocking potentially malicious downloads.
+                    </div>
+                </div>
+                
+                <div class="command-card" onclick="toggleComplete(this)">
+                    <div class="command-number">9</div>
+                    <div class="checkbox"></div>
+                    <div class="command-title">
+                        <h3>Invoke-Command</h3>
+                    </div>
+                    <div class="command-syntax">Invoke-Command -ComputerName [PCName] -ScriptBlock { [Command] }</div>
+                    <div class="command-description">
+                        Runs PowerShell scripts on remote systems. An absolute game changer for managing multiple systems across a network without physical access.
+                    </div>
+                    <div class="use-case">
+                        <strong>Remote Power:</strong> Manage entire networks from your desk - execute commands on any remote system!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function toggleComplete(card) {
+            card.classList.toggle('completed');
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const total = document.querySelectorAll('.command-card').length;
+            const completed = document.querySelectorAll('.command-card.completed').length;
+            const percentage = (completed / total) * 100;
+            
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = completed + ' of ' + total + ' commands mastered';
+        }
+        
+        // Initialize progress on load
+        updateProgress();
+    </script>
+</body>
+</html>
